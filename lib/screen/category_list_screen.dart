@@ -5,7 +5,7 @@ import '../widget/category_card.dart';
 import '../widget/search.dart';
 import 'meal_screen.dart';
 import 'meals_details.dart';
-
+import 'favorites_screen.dart';
 class CategoryListScreen extends StatefulWidget {
   const CategoryListScreen({super.key});
 
@@ -75,6 +75,20 @@ class _CategoryListScreenState extends State<CategoryListScreen> {
           onPressed: _openRandomRecipe,
         ),
         title: const Text('Meal Categories'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.favorite),
+            tooltip: 'Favorite recipes',
+            onPressed: (){
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (_) =>const FavoritesScreen(),
+                ),
+              );
+            },
+          )
+        ],
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "941511086212",
+    "project_id": "meal-lab3",
+    "storage_bucket": "meal-lab3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:941511086212:android:fb4b67dd8a103c069032d1",
+        "android_client_info": {
+          "package_name": "com.example.meal_lab2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB5N2ohu2o1gIFSihR_2xjrEhSsregGhiI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/meal_summary.dart';
 import '../service/service.dart';
 import '../widget/meal_card.dart';
-
+import '../service/favorites_service.dart';
 import '../widget/search.dart';
 import 'meals_details.dart';
 
@@ -17,6 +17,7 @@ class MealsScreen extends StatefulWidget {
 
 class _MealsScreenState extends State<MealsScreen> {
   final MealsApi _api = MealsApi();
+  final FavoritesService _favorites=FavoritesService.instance;
 
   late Future<List<MealShortInfo>> _mealsFuture;
   String _searchText = '';
@@ -89,6 +90,8 @@ class _MealsScreenState extends State<MealsScreen> {
                   itemCount: filtered.length,
                   itemBuilder: (context, index) {
                     final meal = filtered[index];
+                    final isFav=_favorites.isFavorite(meal);
+
                     return MealCardWidget(
                       meal: meal,
                       onTap: () async {
@@ -101,6 +104,12 @@ class _MealsScreenState extends State<MealsScreen> {
                             builder: (_) => MealRecipeScreen(recipe: recipe),
                           ),
                         );
+                      },
+                      isFavorite: isFav,
+                      onToggleFavorite: (){
+                        setState(() {
+                          _favorites.toggleFavorite(meal);
+                        });
                       },
                     );
                   },

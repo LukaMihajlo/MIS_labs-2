@@ -6,10 +6,14 @@ class MealCardWidget extends StatelessWidget {
   final MealShortInfo meal;
   final VoidCallback onTap;
 
+  final bool isFavorite;
+  final VoidCallback onToggleFavorite;
   const MealCardWidget({
     super.key,
     required this.meal,
     required this.onTap,
+    required this.isFavorite,
+    required this.onToggleFavorite,
   });
 
   @override
@@ -36,6 +40,17 @@ class MealCardWidget extends StatelessWidget {
                 meal.name,
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+            Positioned(
+              top:4,
+              right:4,
+              child:IconButton(
+                icon: Icon(
+                  isFavorite ? Icons.favorite : Icons.favorite_border,
+                  color:isFavorite ? Colors.pink :Colors.black54,
+                ),
+                onPressed: onToggleFavorite,
               ),
             ),
           ],
